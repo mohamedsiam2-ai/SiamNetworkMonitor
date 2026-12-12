@@ -2,61 +2,49 @@
 setlocal EnableExtensions
 cd /d "%~dp0"
 title Siam Network Monitor - Build and Run
-color 0B
-cls
+set "PROJECT=%~dp0SiamNetworkMonitor.csproj"
+if not exist "%PROJECT%" (
+  for /r "%~dp0" %%F in (SiamNetworkMonitor.csproj) do if not exist "%PROJECT%" set "PROJECT=%%~fF"
+)
 echo ============================================================
-echo   SIAM NETWORK MONITOR - BUILD AND RUN
+echo  SIAM NETWORK MONITOR - BUILD AND RUN
  echo ============================================================
-echo.
+if not exist "%PROJECT%" (
+  echo ERROR: SiamNetworkMonitor.csproj was not found in the extracted source.
+  echo Extract the complete ZIP before running this script.
+  pause
+  exit /b 1
+)
+echo Project: "%PROJECT%"
 where dotnet >nul 2>nul
-if errorlevel 1 goto :nosdk
-
-echo [1/3] .NET SDK found:
+if errorlevel 1 (
+  echo ERROR: .NET SDK is not installed.
+  pause
+  exit /b 1
+)
 dotnet --version
-echo.
-echo [2/3] Stopping any running Siam Network Monitor...
+for %%F in ("%PROJECT%") do set "PROJECTDIR=%%~dpF"
+cd /d "%PROJECTDIR%"
+echo Stopping Siam Network Monitor...
 taskkill /F /IM SiamNetworkMonitor.exe >nul 2>nul
-timeout /t 2 /nobreak >nul
-echo Restoring and building Release...
-dotnet restore
-echo.
-if errorlevel 1 goto :failed
-dotnet build -c Release --no-restore
-if errorlevel 1 goto :failed
-
-echo.
-echo [3/3] Build succeeded.
-set "APP=%CD%\bin\Release\net8.0-windows\SiamNetworkMonitor.exe"
-if not exist "%APP%" goto :noexe
-echo Starting:
-echo %APP%
-echo.
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath '%APP%' -Verb RunAs -Wait"
-echo.
-echo Siam Network Monitor has closed.
-echo If the app disappeared immediately, send build-result.txt and app-error.txt.
-echo.
+echo Restoring project...
+dotnet restore "%PROJECT%"
+if errorlevel 1 goto failed
+echo Building Release...
+dotnet build "%PROJECT%" -c Release --no-restore
+if errorlevel 1 goto failed
+set "APP=%PROJECTDIR%bin\Release\net8.0-windows\SiamNetworkMonitor.exe"
+if not exist "%APP%" (
+  echo ERROR: Build succeeded but executable is missing: "%APP%"
+  pause
+  exit /b 1
+)
+echo Build succeeded. Starting as administrator...
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath $env:APP -Verb RunAs -Wait"
+echo Siam Network Monitor closed.
 pause
 exit /b 0
-
-:nosdk
-echo ERROR: .NET 8 SDK was not found.
-echo Install the SDK, not only the Desktop Runtime:
-echo https://dotnet.microsoft.com/download/dotnet/8.0
-echo.
-pause
-exit /b 1
-
-:noexe
-echo ERROR: Executable was not created at:
-echo %APP%
-echo.
-pause
-exit /b 1
-
 :failed
-echo.
-echo BUILD FAILED. Copy or photograph the error shown above.
-echo.
+echo BUILD FAILED. See the error above.
 pause
 exit /b 1

@@ -1,0 +1,1 @@
+Network Quality Monitoring: Start/stop ICMP sampling at 2/5/10/30/60 second intervals; live latency, packet loss, jitter estimate, bounded 1440 samples, CSV export. Right-click a process > Network Quality Monitoring. No background collection after closing the window. Previous v19.2.1 meter transparency preserved. Windows build and runtime validation pending.

@@ -1,0 +1,1 @@
+Fixed Tools > Connections right-click menu unreadable pale font on white background. Replaced WPF context menu with proven native dark WinForms menu. Copy remote endpoint, Open file location, End task preserved. Right-click selects row. Existing v22 features retained. Windows compile and visual verification pending.

@@ -1,0 +1,1 @@
+Contrast correction across code-built Network Quality, Network Intelligence and Connection History windows: explicit black button labels on light controls, readable text entry, dark data grids. Existing features preserved. Windows build and runtime validation required.

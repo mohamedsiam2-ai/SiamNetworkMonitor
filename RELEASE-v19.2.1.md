@@ -1,0 +1,1 @@
+Meter transparency presets: 100, 90, 75, 60, 40, 20 percent opacity. Right-click taskbar meter > Meter transparency. Background and border alpha adjusted, text stays readable. Preference persisted in existing meter-settings.json with backward compatible default. Windows compile and runtime verification pending.

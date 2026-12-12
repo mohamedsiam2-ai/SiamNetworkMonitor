@@ -12,6 +12,11 @@ public sealed class DataLimitSettings
     public List<int> NotificationThresholds { get; set; } = new() { 50, 75, 90, 100 };
     public string LastNotifiedCycle { get; set; } = "";
     public int HighestNotifiedThreshold { get; set; }
+    // Display-only offset for the current billing cycle. Historical records are never deleted.
+    public DateTime ResetCycleStart { get; set; }
+    public DateTime ResetAt { get; set; }
+    public double ResetDownloadKB { get; set; }
+    public double ResetUploadKB { get; set; }
 }
 
 public sealed record DataLimitSnapshot(DateTime CycleStart, DateTime CycleEnd, double DownloadKB, double UploadKB, double AllowanceKB)
@@ -35,6 +40,22 @@ public sealed class DataLimitService
     }
     public DataLimitSettings Load(){try{if(File.Exists(_path))return JsonSerializer.Deserialize<DataLimitSettings>(File.ReadAllText(_path))??new();}catch{}return new();}
     public void Save(DataLimitSettings value){value.AllowanceGB=Math.Clamp(value.AllowanceGB,1,100000);value.CycleStartDay=Math.Clamp(value.CycleStartDay,1,28);var tmp=_path+".tmp";File.WriteAllText(tmp,JsonSerializer.Serialize(value,new JsonSerializerOptions{WriteIndented=true}));File.Move(tmp,_path,true);}
+    public void ResetDisplayedCycle(DataLimitSettings settings, double rawDownloadKB, double rawUploadKB)
+    {
+        var cycle = GetCycle(settings.CycleStartDay);
+        settings.ResetCycleStart = cycle.Start;
+        settings.ResetAt = DateTime.Now;
+        settings.ResetDownloadKB = Math.Max(0, rawDownloadKB);
+        settings.ResetUploadKB = Math.Max(0, rawUploadKB);
+        settings.LastNotifiedCycle = cycle.Start.ToString("yyyy-MM-dd");
+        settings.HighestNotifiedThreshold = 0;
+        Save(settings);
+    }
+    public static (double Down, double Up) DisplayedTotals(DataLimitSettings settings, DateTime cycleStart, double rawDown, double rawUp)
+    {
+        if (settings.ResetCycleStart != cycleStart) return (rawDown, rawUp);
+        return (Math.Max(0, rawDown - settings.ResetDownloadKB), Math.Max(0, rawUp - settings.ResetUploadKB));
+    }
     public static (DateTime Start,DateTime End) GetCycle(int day)
     {
         day=Math.Clamp(day,1,28);var now=DateTime.Now;var thisMonth=new DateTime(now.Year,now.Month,day);

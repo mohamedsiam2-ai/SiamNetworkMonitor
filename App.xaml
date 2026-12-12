@@ -23,10 +23,59 @@
   <Style TargetType="TabControl"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/></Style>
   <Style TargetType="TabItem"><Setter Property="Foreground" Value="{StaticResource MutedBrush}"/><Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Padding" Value="18,10"/><Setter Property="Margin" Value="0,0,6,0"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabItem"><Border x:Name="B" CornerRadius="9" Background="Transparent" Padding="{TemplateBinding Padding}"><ContentPresenter ContentSource="Header" TextElement.Foreground="{TemplateBinding Foreground}"/></Border><ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="B" Property="Background" Value="#0B6AA8"/><Setter Property="Foreground" Value="White"/></Trigger><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="#17405E"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
   <Style TargetType="DataGrid"><Setter Property="Background" Value="{StaticResource PanelBrush}"/><Setter Property="Foreground" Value="{StaticResource TextBrush}"/><Setter Property="BorderThickness" Value="0"/><Setter Property="RowBackground" Value="{StaticResource PanelBrush}"/><Setter Property="AlternatingRowBackground" Value="{StaticResource PanelAltBrush}"/><Setter Property="GridLinesVisibility" Value="None"/><Setter Property="HeadersVisibility" Value="Column"/><Setter Property="CanUserAddRows" Value="False"/><Setter Property="IsReadOnly" Value="True"/><Setter Property="AutoGenerateColumns" Value="False"/><Setter Property="RowHeight" Value="46"/><Setter Property="EnableRowVirtualization" Value="True"/><Setter Property="EnableColumnVirtualization" Value="True"/><Setter Property="VirtualizingPanel.IsVirtualizing" Value="True"/><Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling"/></Style>
-  <Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="#15324B"/><Setter Property="Foreground" Value="#B1C3D9"/><Setter Property="Padding" Value="14,11"/><Setter Property="BorderBrush" Value="#35536E"/><Setter Property="BorderThickness" Value="0,0,1,1"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style TargetType="DataGridColumnHeader">
+    <Setter Property="Background" Value="#15324B"/>
+    <Setter Property="Foreground" Value="#F0F6FF"/>
+    <Setter Property="Padding" Value="12,12"/>
+    <Setter Property="BorderBrush" Value="#35536E"/>
+    <Setter Property="BorderThickness" Value="0,0,1,1"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="MinHeight" Value="43"/>
+    <Setter Property="ToolTip" Value="Click to sort ascending or descending"/>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#285A91"/></Trigger>
+      <Trigger Property="SortDirection" Value="Ascending"><Setter Property="Background" Value="#206B9E"/><Setter Property="Foreground" Value="White"/></Trigger>
+      <Trigger Property="SortDirection" Value="Descending"><Setter Property="Background" Value="#206B9E"/><Setter Property="Foreground" Value="White"/></Trigger>
+    </Style.Triggers>
+  </Style>
   <Style TargetType="DataGridCell"><Setter Property="Padding" Value="14,7"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Foreground" Value="{StaticResource TextBrush}"/><Setter Property="VerticalContentAlignment" Value="Center"/><Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#0B6AA8"/><Setter Property="Foreground" Value="White"/></Trigger></Style.Triggers></Style>
   <Style x:Key="GridRowStyle" TargetType="DataGridRow"><Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#10283D"/><Style.Triggers><Trigger Property="AlternationIndex" Value="1"><Setter Property="Background" Value="#17344D"/></Trigger><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#214C6B"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#0B6AA8"/><Setter Property="Foreground" Value="White"/></Trigger></Style.Triggers></Style>
-  <Style x:Key="GridContextMenu" TargetType="ContextMenu" BasedOn="{StaticResource {x:Type ContextMenu}}"/>
+  <Style x:Key="GridContextMenu" TargetType="ContextMenu">
+    <Setter Property="Background" Value="#101927"/>
+    <Setter Property="Foreground" Value="White"/>
+    <Setter Property="BorderBrush" Value="#466078"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="3"/>
+    <Style.Resources>
+      <Style TargetType="MenuItem">
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Background" Value="#101927"/>
+        <Setter Property="Padding" Value="14,8"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="MenuItem">
+              <Border x:Name="ItemBorder" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" MinWidth="205">
+                <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}"/>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="ItemBorder" Property="Background" Value="#285A91"/></Trigger>
+                <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style TargetType="Separator">
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Separator">
+              <Border Height="1" Margin="10,3" Background="#466078"/>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </Style.Resources>
+  </Style>
   <Style TargetType="ListBox"><Setter Property="Background" Value="#0D1828"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#35536E"/><Setter Property="BorderThickness" Value="1"/></Style>
   <Style TargetType="ListBoxItem"><Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="10,8"/><Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#214C6B"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#0B6AA8"/><Setter Property="Foreground" Value="White"/></Trigger></Style.Triggers></Style>
  </Application.Resources>

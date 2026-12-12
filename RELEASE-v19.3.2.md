@@ -1,0 +1,1 @@
+Network Quality interval ComboBox now explicitly renders both selected and popup items with black text via an item template. All v19.3.1 contrast fixes retained. Windows build and visual testing required.

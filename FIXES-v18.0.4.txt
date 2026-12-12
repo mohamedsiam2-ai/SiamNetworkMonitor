@@ -1,0 +1,1 @@
+v18.0.4 UI correction: visible process list scrollbar, horizontal overflow support, bounded dashboard window, and dark native meter menu/submenus. Windows .NET build and runtime validation required.

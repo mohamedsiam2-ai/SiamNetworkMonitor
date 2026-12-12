@@ -1,0 +1,1 @@
+v21.2.1: Removed obsolete Network Intelligence Suite v20 menu item and its unused UltimateDiagnosticsWindow.cs implementation. All v21.2.0 Smart Alerts, Network Health, v21 Intelligence Center, Network Quality, traffic analytics and taskbar meter settings retained. Windows build and runtime validation required.
